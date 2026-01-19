@@ -1,0 +1,145 @@
+/* ============================
+   IXIX BANK — PREMIUM DARK UI
+   ============================ */
+
+body {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background: linear-gradient(180deg, #050b18 0%, #0c1224 100%);
+    color: #f0f4ff;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #6c8bff !important;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 280px;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    padding: 28px;
+    background: linear-gradient(180deg, #050a19, #0a0f21 70%);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    overflow-y: auto;
+}
+
+.sidebar .nav-link {
+    color: #d7e1ff;
+    padding: 10px 0;
+    margin-bottom: 4px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: 0.25s;
+}
+.sidebar .nav-link:hover {
+    color: white;
+    background: rgba(255,255,255,0.06);
+    padding-left: 8px;
+}
+
+/* CONTENT */
+.content {
+    margin-left: 300px;
+    padding: 32px;
+}
+
+/* CARDS */
+.card, .card-glass {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 25px rgba(0,0,0,0.25);
+}
+
+/* HEADERS */
+h1, h2, h3, h4, h5 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* MUTED TEXT */
+.muted {
+    color: rgba(215,225,255,0.75);
+}
+
+/* BUTTONS */
+.btn-accent,
+a.btn-accent {
+    background: linear-gradient(90deg, #6c7bff, #16dbc4);
+    color: #fff !important;
+    border: none;
+    padding: .55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(22,219,196,0.25);
+    transition: 0.25s;
+}
+.btn-accent:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+/* TABLES */
+table {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background: rgba(255,255,255,0.07);
+    color: #bcd6ff;
+    font-weight: 600;
+    padding: 12px;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+/* MODALS */
+.modal-content {
+    background: rgba(17,27,46,0.95);
+    color: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.modal-header {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* FORM INPUT */
+.form-control {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+}
+.form-control:focus {
+    background: rgba(255,255,255,0.12);
+    border-color: #16dbc4;
+    box-shadow: 0 0 0 0.2rem rgba(22,219,196,0.25);
+    color: #fff;
+}
+
+/* FOOTER */
+footer {
+    color: #7e8ba8;
+    padding: 20px;
+    text-align: center;
+}

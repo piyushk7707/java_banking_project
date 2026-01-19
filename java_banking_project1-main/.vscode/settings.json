@@ -1,0 +1,11 @@
+{
+    "java.project.sourcePaths": [
+        "java_banking_project1/src",
+        "java_banking_project1/lib"
+    ],
+
+
+  "java.project.referencedLibraries": [
+    "lib/*.jar"
+  ]
+}

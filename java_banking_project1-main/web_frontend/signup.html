@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign In / Sign Up — IXIX Bank</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <style>
+    body { background: #f5f7fb; }
+    .card { border-radius: 12px; box-shadow: 0 6px 20px rgba(20,30,50,0.08); }
+    .brand { font-weight:700; color:#0b5ed7; }
+    .form-note { font-size:0.9rem; color:#6c757d; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand brand" href="#">IXIX Bank</a>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card p-4">
+        <h5 class="mb-3">Create account</h5>
+        <div id="alert"></div>
+        <form id="signupForm" class="mb-3">
+          <div class="mb-2">
+            <label class="form-label">Username</label>
+            <input name="username" required class="form-control" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input name="email" type="email" required class="form-control" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Password</label>
+            <input name="password" type="password" minlength="6" required class="form-control" />
+            <div class="form-text form-note">At least 6 characters.</div>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Sign up</button>
+        </form>
+
+        <hr />
+
+        <h6 class="mb-3">Already have an account?</h6>
+        <form id="loginForm">
+          <div class="mb-2">
+            <label class="form-label">Username or Email</label>
+            <input name="username" required class="form-control" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Password</label>
+            <input name="password" type="password" required class="form-control" />
+          </div>
+          <button class="btn btn-outline-primary w-100" type="submit">Sign in</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+<script>
+function showAlert(msg, type='success'){ const a=document.getElementById('alert'); a.innerHTML=`<div class="alert alert-${type}">${msg}</div>`; setTimeout(()=>a.innerHTML='',4000); }
+async function postFormLocal(path, form){ const fd = new FormData(form); const body = new URLSearchParams(fd).toString(); const res = await fetch('http://localhost:8000/api/auth' + path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}); return res.json(); }
+
+document.getElementById('signupForm').addEventListener('submit', async (e)=>{ e.preventDefault(); const j = await postFormLocal('/register', e.target); if(j.status==='ok'){ localStorage.setItem('token', j.token||''); showAlert('Created — redirecting...'); setTimeout(()=>location.href='dashboard.html',700); } else showAlert(j.message||'Signup failed','danger'); });
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{ e.preventDefault(); const j = await postFormLocal('/login', e.target); if(j.status==='ok'){ localStorage.setItem('token', j.token||''); showAlert('Signed in — redirecting...'); setTimeout(()=>location.href='dashboard.html',600); } else showAlert(j.message||'Login failed','danger'); });
+</script>
+</body>
+</html>
